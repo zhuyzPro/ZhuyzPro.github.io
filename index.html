@@ -1,116 +1,147 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>站点导航 · 永久入口</title>
 <meta name="description" content="所有项目的永久入口，收藏本页不迷路。">
+<script>
+  (() => {
+    try {
+      const t = localStorage.getItem("nav-theme");
+      if (t) document.documentElement.dataset.theme = t;
+      else if (matchMedia("(prefers-color-scheme: dark)").matches)
+        document.documentElement.dataset.theme = "dark";
+    } catch (e) {}
+  })();
+</script>
 <style>
-  :root{
-    --bg:#0d1117; --bg2:#161b22; --card:#1c2330; --border:#2b3442;
-    --text:#e6edf3; --text2:#9aa7b4; --accent:#5b8cff; --accent2:#9b6bff;
-    --shadow:0 6px 24px rgba(0,0,0,.35); --radius:14px;
-  }
+  /* ===== 亮色 = 晨雾白 / 暗色 = 深空曜石 ===== */
   html[data-theme="light"]{
-    --bg:#f4f6fa; --bg2:#ffffff; --card:#ffffff; --border:#e3e8ef;
-    --text:#1f2733; --text2:#66707d; --shadow:0 6px 20px rgba(30,45,80,.08);
+    --page-bg:linear-gradient(160deg,#e9edf5 0%,#f5f7fb 45%,#eef1f8 100%);
+    --blob1:rgba(140,170,255,.35); --blob2:rgba(255,170,200,.28); --blob3:rgba(150,230,220,.25);
+    --text1:#1c2333; --text2:rgba(50,70,105,.62);
+    --glass:rgba(255,255,255,.55); --glass-border:rgba(255,255,255,.95);
+    --glass-shadow:0 8px 24px rgba(80,100,150,.10);
+    --tip-bg:rgba(255,255,255,.48); --tip-border:rgba(255,255,255,.9); --tip-text:rgba(50,70,105,.65);
+    --card-bg:rgba(255,255,255,.58); --card-border:rgba(255,255,255,.95);
+    --card-shadow:0 16px 38px rgba(80,100,150,.13), inset 0 1px 0 rgba(255,255,255,.9);
+    --pill-text:rgba(50,70,105,.55); --pill-border:rgba(50,70,105,.14);
+    --url-text:#0a6cff; --url-bg:rgba(30,130,255,.08);
+    --btn-bg:linear-gradient(135deg,#0a84ff,#5e5ce6); --btn-shadow:0 8px 18px rgba(60,120,255,.26);
+    --accent:#0a84ff; --accent2:#5e5ce6;
+    --footer:rgba(50,70,105,.42);
+    --ph:rgba(50,70,105,.5);
+    --icon-bg:rgba(255,255,255,.6); --icon-border:rgba(255,255,255,.85);
+  }
+  html[data-theme="dark"]{
+    --page-bg:radial-gradient(1200px 800px at 80% -10%,#16233f 0%,#05070d 55%);
+    --blob1:rgba(64,120,255,.30); --blob2:rgba(140,80,255,.22); --blob3:rgba(40,180,255,.12);
+    --text1:#f2f5fa; --text2:rgba(255,255,255,.58);
+    --glass:rgba(255,255,255,.06); --glass-border:rgba(255,255,255,.12);
+    --glass-shadow:0 8px 28px rgba(0,0,0,.28);
+    --tip-bg:rgba(255,255,255,.05); --tip-border:rgba(255,255,255,.10); --tip-text:rgba(255,255,255,.62);
+    --card-bg:rgba(255,255,255,.06); --card-border:rgba(255,255,255,.12);
+    --card-shadow:0 16px 42px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.10);
+    --pill-text:rgba(255,255,255,.55); --pill-border:rgba(255,255,255,.16);
+    --url-text:#7aa8ff; --url-bg:rgba(90,140,255,.10);
+    --btn-bg:linear-gradient(135deg,#3b82f6,#8b5cf6); --btn-shadow:0 8px 20px rgba(90,110,255,.32);
+    --accent:#3b82f6; --accent2:#8b5cf6;
+    --footer:rgba(255,255,255,.38);
+    --ph:rgba(255,255,255,.55);
+    --icon-bg:rgba(255,255,255,.07); --icon-border:rgba(255,255,255,.12);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{
-    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
-    background:var(--bg); color:var(--text); min-height:100vh; line-height:1.6;
-    transition:background .3s,color .3s;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--page-bg); color:var(--text1); min-height:100vh; line-height:1.6;
+    transition:background .5s,color .5s;
   }
-  .hero{
-    max-width:1100px; margin:0 auto; padding:72px 24px 32px; text-align:center;
-    background:
-      radial-gradient(600px 260px at 20% 0%, rgba(91,140,255,.18), transparent 70%),
-      radial-gradient(600px 260px at 80% 0%, rgba(155,107,255,.15), transparent 70%);
-  }
-  .hero h1{font-size:34px; letter-spacing:1px}
-  .hero p{color:var(--text2); margin-top:10px; font-size:15px}
-  .toolbar{
-    position:sticky; top:0; z-index:10; backdrop-filter:blur(10px);
-    background:color-mix(in srgb, var(--bg) 82%, transparent);
-    border-bottom:1px solid var(--border);
-  }
-  .toolbar-inner{
-    max-width:1100px; margin:0 auto; padding:14px 24px;
-    display:flex; gap:12px; align-items:center;
-  }
+  .blob{position:fixed; border-radius:50%; filter:blur(90px); z-index:0; pointer-events:none;
+        transition:background .6s}
+  .b1{width:420px;height:420px;top:-120px;right:-80px;background:var(--blob1)}
+  .b2{width:360px;height:360px;top:24%;left:-120px;background:var(--blob2)}
+  .b3{width:300px;height:300px;bottom:-60px;right:20%;background:var(--blob3)}
+
+  .hero{position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:76px 24px 26px; text-align:center}
+  .hero h1{font-size:32px; letter-spacing:.5px; transition:color .5s}
+  .hero p{color:var(--text2); margin-top:10px; font-size:15px; transition:color .5s}
+
+  .toolbar{position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:0 24px;
+           display:flex; gap:12px; align-items:center}
   .search{
-    flex:1; display:flex; align-items:center; gap:10px;
-    background:var(--card); border:1px solid var(--border); border-radius:999px; padding:10px 18px;
+    flex:1; display:flex; align-items:center; gap:10px; padding:12px 18px; border-radius:16px;
+    background:var(--glass); border:1px solid var(--glass-border); box-shadow:var(--glass-shadow);
+    backdrop-filter:blur(22px) saturate(1.5); -webkit-backdrop-filter:blur(22px) saturate(1.5);
   }
-  .search svg{flex:none; opacity:.55}
+  .search svg{flex:none; opacity:.5}
   .search input{
-    flex:1; background:none; border:none; outline:none; color:var(--text);
-    font-size:15px;
+    flex:1; background:none; border:none; outline:none; color:var(--text1);
+    font-size:15px; font-family:inherit;
   }
-  .search input::placeholder{color:var(--text2)}
+  .search input::placeholder{color:var(--ph)}
   .icon-btn{
-    flex:none; width:42px; height:42px; border-radius:50%; cursor:pointer;
-    background:var(--card); border:1px solid var(--border); color:var(--text);
-    font-size:17px; display:flex; align-items:center; justify-content:center;
-    transition:transform .15s;
+    flex:none; width:44px; height:44px; border-radius:50%; cursor:pointer; font-size:17px;
+    background:var(--icon-bg); border:1px solid var(--icon-border); color:var(--text1);
+    backdrop-filter:blur(20px) saturate(1.6); -webkit-backdrop-filter:blur(20px) saturate(1.6);
+    display:flex; align-items:center; justify-content:center; transition:transform .15s;
+    box-shadow:var(--glass-shadow);
   }
   .icon-btn:hover{transform:scale(1.08)}
-  .container{max-width:1100px; margin:0 auto; padding:28px 24px 64px}
-  .grid{
-    display:grid; gap:16px;
-    grid-template-columns:repeat(auto-fill, minmax(290px, 1fr));
+
+  .container{position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:24px 24px 56px}
+  .tip{
+    border-radius:18px; padding:14px 18px; font-size:13px;
+    background:var(--tip-bg); border:1px solid var(--tip-border); color:var(--tip-text);
+    backdrop-filter:blur(22px) saturate(1.5); -webkit-backdrop-filter:blur(22px) saturate(1.5);
   }
+  .grid{display:grid; gap:16px; margin-top:16px;
+        grid-template-columns:repeat(auto-fill, minmax(290px, 1fr))}
   .card{
-    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
-    padding:20px; display:flex; flex-direction:column; gap:8px;
-    box-shadow:var(--shadow); transition:transform .18s, border-color .18s;
+    border-radius:22px; padding:22px; display:flex; flex-direction:column; gap:4px;
+    background:var(--card-bg); border:1px solid var(--card-border); box-shadow:var(--card-shadow);
+    backdrop-filter:blur(26px) saturate(1.6); -webkit-backdrop-filter:blur(26px) saturate(1.6);
+    transition:transform .18s;
   }
-  .card:hover{transform:translateY(-4px); border-color:var(--accent)}
-  .card-top{display:flex; align-items:center; gap:10px}
+  .card:hover{transform:translateY(-4px)}
+  .card-top{display:flex; align-items:center; gap:12px}
   .logo{
-    width:42px; height:42px; border-radius:11px; flex:none;
+    width:46px; height:46px; border-radius:13px; flex:none;
     display:flex; align-items:center; justify-content:center;
-    font-size:19px; font-weight:700; color:#fff;
-    background:linear-gradient(135deg, var(--accent), var(--accent2));
+    font-size:20px; font-weight:700; color:#fff;
+    background:var(--btn-bg); box-shadow:0 6px 14px rgba(60,120,255,.28);
   }
-  .card h2{font-size:16px; line-height:1.35}
-  .tag{
-    margin-left:auto; flex:none; font-size:11px; color:var(--text2);
-    border:1px solid var(--border); border-radius:999px; padding:2px 9px;
+  .card h2{font-size:17px; line-height:1.35; transition:color .5s}
+  .pill{
+    margin-left:auto; flex:none; font-size:11px; padding:3px 10px; border-radius:999px;
+    border:1px solid var(--pill-border); color:var(--pill-text); transition:color .5s,border-color .5s;
   }
-  .desc{color:var(--text2); font-size:13px; flex:1}
+  .desc{color:var(--text2); font-size:13px; margin-top:10px; transition:color .5s}
   .url{
-    font-size:12.5px; color:var(--accent); word-break:break-all;
-    background:color-mix(in srgb, var(--accent) 8%, transparent);
-    border-radius:8px; padding:6px 10px;
+    font-size:12.5px; color:var(--url-text); word-break:break-all;
+    background:var(--url-bg); border-radius:10px; padding:7px 12px; margin-top:12px;
+    transition:color .5s,background .5s;
   }
   .go{
-    margin-top:6px; text-align:center; text-decoration:none; font-size:14px; font-weight:600;
-    color:#fff; background:linear-gradient(135deg, var(--accent), var(--accent2));
-    border-radius:10px; padding:10px 0; transition:opacity .15s;
+    margin-top:14px; text-align:center; text-decoration:none; font-size:14px; font-weight:600;
+    color:#fff; background:var(--btn-bg); border-radius:13px; padding:11px 0;
+    box-shadow:var(--btn-shadow); transition:opacity .15s;
   }
   .go:hover{opacity:.88}
-  .empty{
-    display:none; text-align:center; color:var(--text2); padding:60px 0; font-size:14px;
-  }
-  .tip{
-    max-width:1100px; margin:0 auto 24px; padding:0 24px;
-  }
-  .tip-box{
-    border:1px dashed var(--border); border-radius:var(--radius); padding:14px 18px;
-    color:var(--text2); font-size:13px; background:var(--bg2);
-  }
-  footer{
-    text-align:center; color:var(--text2); font-size:12.5px;
-    padding:28px 16px 40px; border-top:1px solid var(--border);
-  }
+  .empty{display:none; text-align:center; color:var(--text2); padding:60px 0; font-size:14px}
+
+  footer{position:relative; z-index:1; text-align:center; color:var(--footer); font-size:12.5px;
+         padding:24px 16px 40px; transition:color .5s}
+
   @media (max-width:560px){
-    .hero{padding-top:48px}
-    .hero h1{font-size:26px}
+    .hero{padding-top:56px}
+    .hero h1{font-size:27px}
   }
 </style>
 </head>
 <body>
+
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
 <header class="hero">
   <h1>项目导航站</h1>
@@ -118,20 +149,16 @@
 </header>
 
 <div class="toolbar">
-  <div class="toolbar-inner">
-    <label class="search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="q" type="text" placeholder="搜索项目名称或地址…">
-    </label>
-    <button class="icon-btn" id="themeBtn" title="切换主题">🌙</button>
-  </div>
+  <label class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="q" type="text" placeholder="搜索项目名称或地址…">
+  </label>
+  <button class="icon-btn" id="themeBtn" title="切换主题">🌙</button>
 </div>
 
 <main class="container">
   <div class="tip">
-    <div class="tip-box">
-      本页地址长期有效。若某个项目暂时无法打开，说明该项目可能已更换入口，本站会第一时间更新——你也可以把本页加进浏览器收藏夹或手机桌面，随时回来看最新地址。
-    </div>
+    本页地址长期有效。若某个项目暂时无法打开，说明该项目可能已更换入口，本站会第一时间更新——你也可以把本页加进浏览器收藏夹或手机桌面，随时回来看最新地址。
   </div>
   <section class="grid" id="grid"></section>
   <div class="empty" id="empty">没有找到匹配的项目，换个关键词试试。</div>
@@ -159,14 +186,14 @@ document.getElementById("updated").textContent = LAST_UPDATED;
 function render(list){
   grid.innerHTML = "";
   empty.style.display = list.length ? "none" : "block";
-  list.forEach((s, i) => {
+  list.forEach(s => {
     const card = document.createElement("div");
     card.className = "card";
     card.innerHTML = `
       <div class="card-top">
         <div class="logo">${(s.name[0] || "?")}</div>
         <h2>${s.name}</h2>
-        <span class="tag">${s.tag || "项目"}</span>
+        <span class="pill">${s.tag || "项目"}</span>
       </div>
       <div class="desc">${s.desc || ""}</div>
       <div class="url">${s.url}</div>
@@ -183,18 +210,15 @@ document.getElementById("q").addEventListener("input", e => {
     (s.name + s.desc + s.url).toLowerCase().includes(k)));
 });
 
-/* 主题切换 */
+/* 主题切换（默认跟随系统，可手动切） */
 const html = document.documentElement;
 const btn = document.getElementById("themeBtn");
-const saved = localStorage.getItem("nav-theme");
-if (saved) html.dataset.theme = saved;
-else if (matchMedia("(prefers-color-scheme: light)").matches) html.dataset.theme = "light";
-btn.textContent = html.dataset.theme === "light" ? "☀️" : "🌙";
+btn.textContent = html.dataset.theme === "dark" ? "☀️" : "🌙";
 btn.onclick = () => {
-  const next = html.dataset.theme === "light" ? "dark" : "light";
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
   html.dataset.theme = next;
   localStorage.setItem("nav-theme", next);
-  btn.textContent = next === "light" ? "☀️" : "🌙";
+  btn.textContent = next === "dark" ? "☀️" : "🌙";
 };
 </script>
 </body>
