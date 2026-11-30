@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>站点导航 · 永久入口</title>
+<meta name="description" content="所有项目的永久入口，收藏本页不迷路。">
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#161b22; --card:#1c2330; --border:#2b3442;
+    --text:#e6edf3; --text2:#9aa7b4; --accent:#5b8cff; --accent2:#9b6bff;
+    --shadow:0 6px 24px rgba(0,0,0,.35); --radius:14px;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f6fa; --bg2:#ffffff; --card:#ffffff; --border:#e3e8ef;
+    --text:#1f2733; --text2:#66707d; --shadow:0 6px 20px rgba(30,45,80,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--text); min-height:100vh; line-height:1.6;
+    transition:background .3s,color .3s;
+  }
+  .hero{
+    max-width:1100px; margin:0 auto; padding:72px 24px 32px; text-align:center;
+    background:
+      radial-gradient(600px 260px at 20% 0%, rgba(91,140,255,.18), transparent 70%),
+      radial-gradient(600px 260px at 80% 0%, rgba(155,107,255,.15), transparent 70%);
+  }
+  .hero h1{font-size:34px; letter-spacing:1px}
+  .hero p{color:var(--text2); margin-top:10px; font-size:15px}
+  .toolbar{
+    position:sticky; top:0; z-index:10; backdrop-filter:blur(10px);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom:1px solid var(--border);
+  }
+  .toolbar-inner{
+    max-width:1100px; margin:0 auto; padding:14px 24px;
+    display:flex; gap:12px; align-items:center;
+  }
+  .search{
+    flex:1; display:flex; align-items:center; gap:10px;
+    background:var(--card); border:1px solid var(--border); border-radius:999px; padding:10px 18px;
+  }
+  .search svg{flex:none; opacity:.55}
+  .search input{
+    flex:1; background:none; border:none; outline:none; color:var(--text);
+    font-size:15px;
+  }
+  .search input::placeholder{color:var(--text2)}
+  .icon-btn{
+    flex:none; width:42px; height:42px; border-radius:50%; cursor:pointer;
+    background:var(--card); border:1px solid var(--border); color:var(--text);
+    font-size:17px; display:flex; align-items:center; justify-content:center;
+    transition:transform .15s;
+  }
+  .icon-btn:hover{transform:scale(1.08)}
+  .container{max-width:1100px; margin:0 auto; padding:28px 24px 64px}
+  .grid{
+    display:grid; gap:16px;
+    grid-template-columns:repeat(auto-fill, minmax(290px, 1fr));
+  }
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px; display:flex; flex-direction:column; gap:8px;
+    box-shadow:var(--shadow); transition:transform .18s, border-color .18s;
+  }
+  .card:hover{transform:translateY(-4px); border-color:var(--accent)}
+  .card-top{display:flex; align-items:center; gap:10px}
+  .logo{
+    width:42px; height:42px; border-radius:11px; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    font-size:19px; font-weight:700; color:#fff;
+    background:linear-gradient(135deg, var(--accent), var(--accent2));
+  }
+  .card h2{font-size:16px; line-height:1.35}
+  .tag{
+    margin-left:auto; flex:none; font-size:11px; color:var(--text2);
+    border:1px solid var(--border); border-radius:999px; padding:2px 9px;
+  }
+  .desc{color:var(--text2); font-size:13px; flex:1}
+  .url{
+    font-size:12.5px; color:var(--accent); word-break:break-all;
+    background:color-mix(in srgb, var(--accent) 8%, transparent);
+    border-radius:8px; padding:6px 10px;
+  }
+  .go{
+    margin-top:6px; text-align:center; text-decoration:none; font-size:14px; font-weight:600;
+    color:#fff; background:linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius:10px; padding:10px 0; transition:opacity .15s;
+  }
+  .go:hover{opacity:.88}
+  .empty{
+    display:none; text-align:center; color:var(--text2); padding:60px 0; font-size:14px;
+  }
+  .tip{
+    max-width:1100px; margin:0 auto 24px; padding:0 24px;
+  }
+  .tip-box{
+    border:1px dashed var(--border); border-radius:var(--radius); padding:14px 18px;
+    color:var(--text2); font-size:13px; background:var(--bg2);
+  }
+  footer{
+    text-align:center; color:var(--text2); font-size:12.5px;
+    padding:28px 16px 40px; border-top:1px solid var(--border);
+  }
+  @media (max-width:560px){
+    .hero{padding-top:48px}
+    .hero h1{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>项目导航站</h1>
+  <p>所有项目的永久入口 · 建议收藏本页（Ctrl / Cmd + D），换域名也不迷路</p>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="text" placeholder="搜索项目名称或地址…">
+    </label>
+    <button class="icon-btn" id="themeBtn" title="切换主题">🌙</button>
+  </div>
+</div>
+
+<main class="container">
+  <div class="tip">
+    <div class="tip-box">
+      本页地址长期有效。若某个项目暂时无法打开，说明该项目可能已更换入口，本站会第一时间更新——你也可以把本页加进浏览器收藏夹或手机桌面，随时回来看最新地址。
+    </div>
+  </div>
+  <section class="grid" id="grid"></section>
+  <div class="empty" id="empty">没有找到匹配的项目，换个关键词试试。</div>
+</main>
+
+<footer>
+  <div>最后更新：<span id="updated"></span> · 本页为纯静态站点，仅收录官方入口</div>
+</footer>
+
+<script>
+/* ================== 站点数据（要加新项目，只改这里） ================== */
+const LAST_UPDATED = "2026-11-30";
+
+const SITES = [
+  { name: "养猪场 · 门户", tag: "主站",
+    desc: "主项目入口，功能总站",
+    url: "https://zhuyz.art:19888" },
+  { name: "流量卡导航", tag: "导航",
+    desc: "流量卡套餐汇总导航",
+    url: "https://zhuyz.art/llk/" },
+  { name: "独角权益", tag: "商城",
+    desc: "权益卡密自助发货",
+    url: "https://zhuyz.art:17788" },
+  { name: "扫码登录面板", tag: "工具",
+    desc: "扫码授权自助服务",
+    url: "https://zhuyz.art:18998" },
+  { name: "项目五（示例）", tag: "分类",
+    desc: "把网址发给管理员即可录入",
+    url: "https://example.com" },
+];
+/* ===================================================================== */
+
+const grid = document.getElementById("grid");
+const empty = document.getElementById("empty");
+document.getElementById("updated").textContent = LAST_UPDATED;
+
+function render(list){
+  grid.innerHTML = "";
+  empty.style.display = list.length ? "none" : "block";
+  list.forEach((s, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="logo">${(s.name[0] || "?")}</div>
+        <h2>${s.name}</h2>
+        <span class="tag">${s.tag || "项目"}</span>
+      </div>
+      <div class="desc">${s.desc || ""}</div>
+      <div class="url">${s.url}</div>
+      <a class="go" href="${s.url}" target="_blank" rel="noopener">进入项目 →</a>`;
+    grid.appendChild(card);
+  });
+}
+
+render(SITES);
+
+document.getElementById("q").addEventListener("input", e => {
+  const k = e.target.value.trim().toLowerCase();
+  render(SITES.filter(s =>
+    (s.name + s.desc + s.url).toLowerCase().includes(k)));
+});
+
+/* 主题切换 */
+const html = document.documentElement;
+const btn = document.getElementById("themeBtn");
+const saved = localStorage.getItem("nav-theme");
+if (saved) html.dataset.theme = saved;
+else if (matchMedia("(prefers-color-scheme: light)").matches) html.dataset.theme = "light";
+btn.textContent = html.dataset.theme === "light" ? "☀️" : "🌙";
+btn.onclick = () => {
+  const next = html.dataset.theme === "light" ? "dark" : "light";
+  html.dataset.theme = next;
+  localStorage.setItem("nav-theme", next);
+  btn.textContent = next === "light" ? "☀️" : "🌙";
+};
+</script>
+</body>
+</html>
